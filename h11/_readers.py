@@ -105,8 +105,6 @@ def maybe_read_from_SEND_RESPONSE_server(
     http_version = (
         b"1.1" if matches["http_version"] is None else matches["http_version"]
     )
-    reason = b"" if matches["reason"] is None else matches["reason"]
-    status_code = int(matches["status_code"])
     class_: Union[Type[InformationalResponse], Type[Response]] = (
         InformationalResponse if status_code < 200 else Response
     )
