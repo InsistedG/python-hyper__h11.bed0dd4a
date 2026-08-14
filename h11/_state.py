@@ -287,7 +287,7 @@ class ConnectionState:
                 )
             _event_type = (event_type, server_switch_event)
         if server_switch_event is None and _event_type is Response:
-            self.pending_switch_proposals = set()
+            pass
         self._fire_event_triggered_transitions(role, _event_type)
         # Special case: the server state does get to see Request
         # events.
