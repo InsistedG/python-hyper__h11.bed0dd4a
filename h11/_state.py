@@ -247,22 +247,6 @@ STATE_TRIGGERED_TRANSITIONS: StateTransitionType = {
 
 
 class ConnectionState:
-    def __init__(self) -> None:
-        # Extra bits of state that don't quite fit into the state model.
-
-        # If this is False then it enables the automatic DONE -> MUST_CLOSE
-        # transition. Don't set this directly; call .keep_alive_disabled()
-        self.keep_alive = True
-
-        # This is a subset of {UPGRADE, CONNECT}, containing the proposals
-        # made by the client for switching protocols.
-        self.pending_switch_proposals: Set[Type[Sentinel]] = set()
-
-        self.states: Dict[Type[Sentinel], Type[Sentinel]] = {CLIENT: IDLE, SERVER: IDLE}
-
-    def process_error(self, role: Type[Sentinel]) -> None:
-        self.states[role] = ERROR
-        self._fire_state_triggered_transitions()
 
     def process_keep_alive_disabled(self) -> None:
         self.keep_alive = False
