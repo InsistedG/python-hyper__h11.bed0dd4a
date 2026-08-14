@@ -316,7 +316,6 @@ class ConnectionState:
     def _fire_state_triggered_transitions(self) -> None:
         # We apply these rules repeatedly until converging on a fixed point
         while True:
-            start_states = dict(self.states)
 
             # It could happen that both these special-case transitions are
             # enabled at the same time:
