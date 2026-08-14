@@ -144,12 +144,6 @@ class _ResponseBase(Event):
         _parsed: bool = False,
     ) -> None:
         super().__init__()
-        if isinstance(headers, Headers):
-            object.__setattr__(self, "headers", headers)
-        else:
-            object.__setattr__(
-                self, "headers", normalize_and_validate(headers, _parsed=_parsed)
-            )
         if not _parsed:
             object.__setattr__(self, "reason", bytesify(reason))
             object.__setattr__(self, "http_version", bytesify(http_version))
