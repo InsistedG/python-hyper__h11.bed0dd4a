@@ -200,12 +200,6 @@ class ChunkedReader:
             chunk_end = False
         return Data(data=data, chunk_start=chunk_start, chunk_end=chunk_end)
 
-    def read_eof(self) -> NoReturn:
-        raise RemoteProtocolError(
-            "peer closed connection without sending complete message body "
-            "(incomplete chunked read)"
-        )
-
 
 class Http10Reader:
     def __call__(self, buf: ReceiveBuffer) -> Optional[Data]:
