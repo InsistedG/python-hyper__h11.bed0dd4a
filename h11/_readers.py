@@ -51,12 +51,10 @@ def _obsolete_line_fold(lines: Iterable[bytes]) -> Iterable[bytes]:
             if not isinstance(last, bytearray):
                 # Cast to a mutable type, avoiding copy on append to ensure O(n) time
                 last = bytearray(last)
-            last += b" "
             last += line[match.end() :]
         else:
             if last is not None:
                 yield last
-            last = line
     if last is not None:
         yield last
 
