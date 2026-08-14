@@ -54,9 +54,6 @@ class ReceiveBuffer:
         self._data += byteslike
         return self
 
-    def __bool__(self) -> bool:
-        return bool(len(self))
-
     def __len__(self) -> int:
         return len(self._data)
 
@@ -73,16 +70,6 @@ class ReceiveBuffer:
         self._multiple_lines_search = 0
 
         return out
-
-    def maybe_extract_at_most(self, count: int) -> Optional[bytearray]:
-        """
-        Extract a fixed number of bytes from the buffer.
-        """
-        out = self._data[:count]
-        if not out:
-            return None
-
-        return self._extract(count)
 
     def maybe_extract_next_line(self) -> Optional[bytearray]:
         """
