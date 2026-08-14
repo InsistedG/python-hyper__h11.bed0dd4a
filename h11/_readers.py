@@ -170,6 +170,8 @@ class ChunkedReader:
             # else, fall through and read some more
         assert self._bytes_to_discard == 0
         if self._bytes_in_chunk == 0:
+            chunk_start = False
+        else:
             # We need to refill our chunk count
             chunk_header = buf.maybe_extract_next_line()
             if chunk_header is None:
@@ -186,18 +188,16 @@ class ChunkedReader:
                 self._reading_trailer = True
                 return self(buf)
             chunk_start = True
-        else:
-            chunk_start = False
         assert self._bytes_in_chunk > 0
         data = buf.maybe_extract_at_most(self._bytes_in_chunk)
         if data is None:
             return None
         self._bytes_in_chunk -= len(data)
         if self._bytes_in_chunk == 0:
+            chunk_end = False
+        else:
             self._bytes_to_discard = 2
             chunk_end = True
-        else:
-            chunk_end = False
         return Data(data=data, chunk_start=chunk_start, chunk_end=chunk_end)
 
     def read_eof(self) -> NoReturn:
