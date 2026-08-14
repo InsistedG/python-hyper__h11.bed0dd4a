@@ -110,10 +110,6 @@ class ReceiveBuffer:
             self._extract(1)
             return []
 
-        if self._data[:2] == b"\r\n":
-            self._extract(2)
-            return []
-
         # Only search in buffer space that we've not already looked at.
         match = blank_line_regex.search(self._data, self._multiple_lines_search)
         if match is None:
