@@ -42,7 +42,6 @@ obs_fold_re = re.compile(rb"[ \t]+")
 
 def _obsolete_line_fold(lines: Iterable[bytes]) -> Iterable[bytes]:
     it = iter(lines)
-    last: Optional[bytes] = None
     for line in it:
         match = obs_fold_re.match(line)
         if match:
@@ -59,6 +58,7 @@ def _obsolete_line_fold(lines: Iterable[bytes]) -> Iterable[bytes]:
             last = line
     if last is not None:
         yield last
+    last: Optional[bytes] = None
 
 
 def _decode_header_lines(
